@@ -1029,6 +1029,119 @@
 
   /* /.highlight */
 
+  /* .ephemera: flex-wrap grid today, native masonry (CSS Grid Lanes) where supported */
+
+  .ephemera {
+    --ephemeron-min: 11rem;
+    /* Card typography, all derived from one size: 80% of body text, with the body's 1.5 line ratio */
+    --ephemeron-text: .8rem;
+    --ephemeron-line: calc(var(--ephemeron-text) * 1.25);   /* 1.2rem */
+    --ephemeron-space: calc(var(--ephemeron-line) / 2);    /* .6rem: half a line between blocks */
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+  }
+
+  .ephemeron {
+    border: .025rem solid color-mix(in srgb, var(--slate) 25%, transparent);
+    border-radius: 0.5rem;
+    box-sizing: border-box; /* flex-basis includes padding, so cards and the ::after filler size alike */
+    flex: 1 1 var(--ephemeron-min);
+    margin: 0;
+    /* The top/bottom padding plus the text's half-leading roughly equals the side padding */
+    padding: var(--ephemeron-text) calc(var(--ephemeron-text) * 1.25);
+  }
+
+  /* Flex only: an invisible last item keeps a lone card in the last row from stretching full width */
+  .ephemera::after {
+    content: "";
+    flex: 1 1 var(--ephemeron-min);
+  }
+
+  @supports (display: grid-lanes) {
+    .ephemera {
+      display: grid-lanes;
+      grid-template-columns: repeat(auto-fill, minmax(var(--ephemeron-min), 1fr));
+    }
+
+    .ephemera::after {
+      display: none;
+    }
+  }
+
+  .ephemeron--link {
+    background-color: var(--card);
+  }
+
+  /* The ephemeron named in the URL (#anchor) gets a coloured border. A ring, so it doesn't shift the layout */
+  .ephemeron {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .ephemeron:target {
+    border-color: var(--link);
+    box-shadow: 0 0 0 1px var(--link);
+  }
+
+  .ephemeron-sketch {
+    margin: 0 0 var(--ephemeron-space) 0;
+  }
+
+  .ephemeron-sketch img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  /* Base styles set these in rem; inside a card they all follow the card's size and line */
+  .ephemeron :is(.ephemeron-title, p, li, dt, dd, blockquote) {
+    font-size: var(--ephemeron-text);
+    line-height: var(--ephemeron-line);
+  }
+
+  .ephemeron-title {
+    font-weight: 600;
+    margin: 0 0 calc(var(--ephemeron-space) / 2) 0; /* a heading sits closer to its text */
+  }
+
+  .ephemeron-title span {
+    font-weight: 400;
+    opacity: .5;
+  }
+
+  .ephemeron-body :is(p, ul, ol, dl, blockquote) {
+    margin-bottom: var(--ephemeron-space);
+  }
+
+  .ephemeron-body li::marker {
+    font-size: calc(var(--ephemeron-text) * .75);
+  }
+
+  .ephemeron-body blockquote {
+    padding-left: var(--ephemeron-text);
+  }
+
+  .ephemeron-body > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* Date on the left, # permalink on the right; on the same line grid as the text */
+  .ephemeron-meta {
+    align-items: baseline;
+    display: flex;
+    font-size: .65rem;
+    justify-content: space-between;
+    line-height: var(--ephemeron-line);
+    margin-top: var(--ephemeron-space);
+    opacity: .75;
+  }
+
+  .ephemeron-permalink {
+    text-decoration: none;
+  }
+
+  /* /.ephemera */
+
 }
 
 /* ==========================================================================

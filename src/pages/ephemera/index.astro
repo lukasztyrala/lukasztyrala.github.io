@@ -1,0 +1,61 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { getEphemera, ephemeronLabel, ephemeronSketch } from '../../ephemera';
+
+const ephemera = await Promise.all(
+  (await getEphemera()).map(async (ephemeron) => ({
+    ephemeron,
+    label: ephemeronLabel(ephemeron),
+    sketch: ephemeronSketch(ephemeron),
+    Content: (await render(ephemeron)).Content,
+  }))
+);
+---
+
+<Page
+  title="Ephemera"
+  description="Small pieces of thoughts, sketches, and links."
+>
+  <link slot="head" rel="alternate" type="application/rss+xml" title="Ephemera" href={new URL('ephemera/rss.xml', Astro.site)} />
+
+  <h1 class="page-name">Ephemera</h1>
+
+  <div class="page-intro">
+    <p class="lead">
+      Fleeting <a href="https://en.wikipedia.org/wiki/Ephemera" title="Every ephemeron saved is ephemeron kept.">notes</a> that somehow got preserved.
+    </p>
+  </div>
+
+  <div class="page-content">
+    {ephemera.length > 0 ? (
+      <section class="ephemera" aria-label="Ephemera">
+        {ephemera.map(({ ephemeron, label, sketch, Content }) => (
+          <article class:list={['ephemeron', { 'ephemeron--link': ephemeron.data.link, 'ephemeron--sketch': sketch }]} id={ephemeron.id}>
+            {sketch && (
+              <figure class="ephemeron-sketch">
+                <img src={sketch.src} width={sketch.width} height={sketch.height} alt={ephemeron.data.alt ?? ''} loading="lazy" decoding="async">
+              </figure>
+            )}
+            {ephemeron.data.link ? (
+              <h2 class="ephemeron-title"><a href={ephemeron.data.link}>{label}</a> <span aria-hidden="true">➹</span></h2>
+            ) : label && (
+              <h2 class="ephemeron-title">{label}</h2>
+            )}
+            <div class="ephemeron-body">
+              <Content />
+            </div>
+            <footer class="ephemeron-meta">
+              <FormattedDate date={ephemeron.data.pubDate} />
+              <a class="ephemeron-permalink" href={`#${ephemeron.id}`} title="Permalink to this entry">#</a>
+            </footer>
+          </article>
+        ))}
+      </section>
+    ) : (
+      <p>No ephemera yet.</p>
+    )}
+  </div>
+
+</Page>
