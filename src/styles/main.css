@@ -50,6 +50,7 @@
 @layer base {
 
   :root {
+    color-scheme: light dark;
     --ink: #2e2e2e;
     --navy: #223e5d;
     --paper: #fbf9e7;
@@ -66,6 +67,34 @@
     --slate: hsl(216 25% 29%);
     --blue-tint: hsl(208 33% 44%);
     --red-tint: hsl(357 31% 45%);
+    --shadow: var(--slate);
+  }
+
+  /*
+   * Dark palette, following the system setting. Same roles as above: navy is
+   * still the foreground of the nav, links and icons, and paper the colour of
+   * text set on navy, so the pairs flip together. Screen only, so print stays light.
+   */
+
+  @media screen and (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e9e5cf;
+      --navy: #c3d6e3;
+      --paper: #131d29;
+      --cream: #3d3524;
+      --card: #1b2838;
+      --link: #8db8d6;
+      --link-soft: #34587a;
+      --muted: #a9aaa0;
+      --code-bg: #1f2c3c;
+      --rule: #8fa3b8;
+      --selection: #2f5272;
+      --love: #e0939a;
+      --slate: hsl(212 25% 72%);
+      --blue-tint: hsl(208 45% 65%);
+      --red-tint: hsl(357 45% 65%);
+      --shadow: #000;
+    }
   }
 
   /*
@@ -138,7 +167,7 @@
   @media screen and (width >= 1280px)  { html { font-size: 130%; padding-top: 3rem; } }
   @media screen and (width >= 1440px)  { html { font-size: 150%; padding-top: 6rem; } }
 
-  html.light-theme {
+  html {
     background: var(--paper);
     color: var(--ink);
   }
@@ -173,6 +202,7 @@
   mark {
     background-color: var(--cream);
     border-radius: 0.2rem;
+    color: inherit; /* not the browser's black, which disappears on the dark cream */
     padding: 0 0.2rem 0.1rem 0.2rem;
   }
 
@@ -291,7 +321,7 @@
     animation-fill-mode: both;
     animation-name: icon-rise;
     animation-timing-function: ease-out;
-    box-shadow: 0 0.25rem 2rem color-mix(in srgb, var(--slate) 30%, transparent);
+    box-shadow: 0 0.25rem 2rem color-mix(in srgb, var(--shadow) 30%, transparent);
   }
 
   :focus-visible {
@@ -681,7 +711,7 @@
 
   @keyframes icon-rise {
     0%   {  box-shadow: none;  transform: translateY(0); }
-    100% {  box-shadow: 0 0.25rem 1rem color-mix(in srgb, var(--slate) 30%, transparent);  transform: translateY(-0.125rem) scale(1.05);  }
+    100% {  box-shadow: 0 0.25rem 1rem color-mix(in srgb, var(--shadow) 30%, transparent);  transform: translateY(-0.125rem) scale(1.05);  }
   }
 
   .page-title .icon:is(:hover, :focus-visible) {
@@ -690,7 +720,7 @@
     animation-fill-mode: both;
     animation-name: icon-rise;
     animation-timing-function: ease-out;
-    box-shadow: 0 0.25rem 2rem color-mix(in srgb, var(--slate) 30%, transparent);
+    box-shadow: 0 0.25rem 2rem color-mix(in srgb, var(--shadow) 30%, transparent);
   }
 
   .page-title .icon svg,
@@ -772,7 +802,7 @@
           }
     100%  {
             background: var(--navy);
-            box-shadow: 0 .25rem .5rem color-mix(in srgb, var(--slate) 25%, transparent);
+            box-shadow: 0 .25rem .5rem color-mix(in srgb, var(--shadow) 25%, transparent);
             color: var(--paper);
           }
   }
@@ -782,7 +812,7 @@
           }
     100%  {
             background: var(--navy);
-            box-shadow: 0 .25rem .5rem color-mix(in srgb, var(--slate) 25%, transparent);
+            box-shadow: 0 .25rem .5rem color-mix(in srgb, var(--shadow) 25%, transparent);
             fill: var(--paper);
           }
   }
@@ -872,6 +902,7 @@
   }
 
   .page-foot a svg {
+    fill: var(--navy);
     opacity: .5;
     width: 2rem;
     height: 2rem;
@@ -930,6 +961,19 @@
   .page-intro .minimal-clock {
     float: right;
     margin-left: 1rem;
+  }
+
+  .clock-hour-hand,
+  .clock-minute-hand {
+    stroke: var(--navy);
+  }
+
+  .clock-second-hand-axis {
+    fill: var(--navy);
+  }
+
+  .clock-axis {
+    fill: var(--paper);
   }
 
   /* /.clock */
@@ -1091,6 +1135,14 @@
     display: block;
     height: auto;
     width: 100%;
+  }
+
+  /* Sketches are black lines on white. In the dark theme the lines turn light and the white drops out */
+  @media screen and (prefers-color-scheme: dark) {
+    .ephemeron-sketch img {
+      filter: invert(1) brightness(.9);
+      mix-blend-mode: screen;
+    }
   }
 
   /* Base styles set these in rem; inside a card they all follow the card's size and line */
