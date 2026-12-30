@@ -28,7 +28,7 @@ jobs:
         uses: withastro/action@v6
         with:
           node-version: 24 # Astro 7 needs Node >= 22.12
-          package-manager: bun@1.4.3 # Keep in sync with the local bun version (bun --version)
+          package-manager: bun@1.5.0 # Keep in sync with the local bun version (bun --version)
 
   deploy:
     needs: build
